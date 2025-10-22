@@ -21,19 +21,28 @@ namespace GiannatempoZoo
 
         public virtual double CalcolaCiboDiarioKg()
         {
-            return 0;
+            return Peso / 20;
         }
         public virtual double CalcolaCostoGestioneMensile()
         {
-            return 0;
+            return 100;
         }
         public virtual string EmettiVerso()
         {
-            return "";
+            return "l'animale emette un verso";
         }
-        public void AggiornaPeso(double NuovoPeso)
+        public void AggiornaPeso(int NuovoPeso)
         {
-            
+            if (Peso >= 0)
+            {
+                Peso = NuovoPeso;
+                CalcolaVariazionePesoPercentuale();
+                DetermnaStatoSaluteAutomatico();
+            }
+            else
+            {
+                Console.WriteLine("il peso non può essere negativo");
+            }
         }
         public void EffettuaControlloVeterinario()
         {
@@ -41,15 +50,39 @@ namespace GiannatempoZoo
         }
         public virtual string MostraInformazioni()
         {
-            return "";
+            return $"\nNome: {Nome}, " +
+                   $"\nSpecie: {Specie}, " +
+                   $"\nEtà: {Eta}, " +
+                   $"\nPeso: {Peso}, " +
+                   $"\nStato di Salute: {StatoDiSalute}, " +
+                   $"\nControlli Veterinari: {_NumeroControlliVeterinari}";
         }
         private void CalcolaVariazionePesoPercentuale()
         {
-
+            if (_PesoIniziale > 0)
+            {
+                double variazione = ((Peso - _PesoIniziale) / _PesoIniziale) * 100;
+                Console.WriteLine($"Variazione peso: {variazione}%");
+            }
         }
         private void DetermnaStatoSaluteAutomatico()
         {
-
+            if (_NumeroControlliVeterinari > 3 && Peso > 0.9 * _PesoIniziale)
+            {
+                StatoDiSalute = "Ottimo";
+            }
+            else if (_NumeroControlliVeterinari > 2)
+            {
+                StatoDiSalute = "Buono";
+            }
+            else if (_NumeroControlliVeterinari > 1)
+            {
+                StatoDiSalute = "Discreto";
+            }
+            else
+            {
+                StatoDiSalute = "Critico";
+            }
         }
     }
 }
